@@ -1,0 +1,293 @@
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='Backend'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='Backend'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Backend'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.5ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-04-15 14:03:40.377232', '2026-04-15 14:03:40.377235') RETURNING "key" /*application='Backend'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Backend'*/[0m
+Migrating to CreateUsers (20260415135628)
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Backend'*/[0m
+  [1m[35m (8.7ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "login" varchar, "full_name" varchar, "phone" varchar, "email" varchar, "password_digest" varchar, "role" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='Backend'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_login" ON "users" ("login") /*application='Backend'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260415135628') RETURNING "version" /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Backend'*/[0m
+Migrating to CreateCourses (20260415135705)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Backend'*/[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE TABLE "courses" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "title" varchar, "course_type" integer, "description" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='Backend'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260415135705') RETURNING "version" /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Backend'*/[0m
+Migrating to CreateApplications (20260415135733)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Backend'*/[0m
+  [1m[35m (8.4ms)[0m  [1m[35mCREATE TABLE "applications" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id" integer NOT NULL, "course_id" integer NOT NULL, "start_date" date, "payment_method" integer, "status" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_703c720730"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+, CONSTRAINT "fk_rails_5ece5d566e"
+FOREIGN KEY ("course_id")
+  REFERENCES "courses" ("id")
+) /*application='Backend'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_applications_on_user_id" ON "applications" ("user_id") /*application='Backend'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_applications_on_course_id" ON "applications" ("course_id") /*application='Backend'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260415135733') RETURNING "version" /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Backend'*/[0m
+Migrating to CreateReviews (20260415135920)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Backend'*/[0m
+  [1m[35m (5.3ms)[0m  [1m[35mCREATE TABLE "reviews" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id" integer NOT NULL, "application_id" integer NOT NULL, "content" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_74a66bd6c5"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+, CONSTRAINT "fk_rails_cb935b5912"
+FOREIGN KEY ("application_id")
+  REFERENCES "applications" ("id")
+) /*application='Backend'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_reviews_on_user_id" ON "reviews" ("user_id") /*application='Backend'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_reviews_on_application_id" ON "reviews" ("application_id") /*application='Backend'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260415135920') RETURNING "version" /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Backend'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Backend'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Backend'*/[0m
+  [1m[36mCourse Load (0.3ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."title" = 'Повышение квалификации — Бухгалтерский учёт' LIMIT 1 /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Create (0.4ms)[0m  [1m[32mINSERT INTO "courses" ("title", "course_type", "description", "created_at", "updated_at") VALUES ('Повышение квалификации — Бухгалтерский учёт', 0, 'Курс повышения квалификации по бухгалтерскому учёту', '2026-04-15 14:03:41.459896', '2026-04-15 14:03:41.459896') RETURNING "id" /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (6.6ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Load (0.1ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."title" = 'Повышение квалификации — Управление персоналом' LIMIT 1 /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Create (5.5ms)[0m  [1m[32mINSERT INTO "courses" ("title", "course_type", "description", "created_at", "updated_at") VALUES ('Повышение квалификации — Управление персоналом', 0, 'Курс повышения квалификации по HR', '2026-04-15 14:03:41.545659', '2026-04-15 14:03:41.545659') RETURNING "id" /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Load (2.1ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."title" = 'Переподготовка — Информационные технологии' LIMIT 1 /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Create (8.8ms)[0m  [1m[32mINSERT INTO "courses" ("title", "course_type", "description", "created_at", "updated_at") VALUES ('Переподготовка — Информационные технологии', 1, 'Курс переподготовки по IT-специальностям', '2026-04-15 14:03:41.591706', '2026-04-15 14:03:41.591706') RETURNING "id" /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (1.7ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Load (0.2ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."title" = 'Переподготовка — Экономика и финансы' LIMIT 1 /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Create (9.5ms)[0m  [1m[32mINSERT INTO "courses" ("title", "course_type", "description", "created_at", "updated_at") VALUES ('Переподготовка — Экономика и финансы', 1, 'Курс переподготовки по экономике', '2026-04-15 14:03:41.628203', '2026-04-15 14:03:41.628203') RETURNING "id" /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Load (0.1ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."title" = 'Охрана труда — Базовый курс' LIMIT 1 /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Create (4.6ms)[0m  [1m[32mINSERT INTO "courses" ("title", "course_type", "description", "created_at", "updated_at") VALUES ('Охрана труда — Базовый курс', 2, 'Базовый курс по охране труда', '2026-04-15 14:03:41.653695', '2026-04-15 14:03:41.653695') RETURNING "id" /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Load (0.4ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."title" = 'Охрана труда — Расширенный курс' LIMIT 1 /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Create (6.0ms)[0m  [1m[32mINSERT INTO "courses" ("title", "course_type", "description", "created_at", "updated_at") VALUES ('Охрана труда — Расширенный курс', 2, 'Расширенный курс по охране труда для руководителей', '2026-04-15 14:03:41.678217', '2026-04-15 14:03:41.678217') RETURNING "id" /*application='Backend'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Backend'*/[0m
+  [1m[36mCourse Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "courses" /*application='Backend'*/[0m
+Started POST "/api/v1/register" for 127.0.0.1 at 2026-04-15 19:30:23 +0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Backend'*/[0m
+Processing by Api::V1::AuthController#register as HTML
+  Parameters: {"user" => {"login" => "asdsadfsadfsdaf", "password" => "[FILTERED]", "full_name" => "ываывавыа", "phone" => "выавыавыа", "email" => "[FILTERED]"}, "auth" => {"user" => {"login" => "asdsadfsadfsdaf", "password" => "[FILTERED]", "full_name" => "ываывавыа", "phone" => "выавыавыа", "email" => "[FILTERED]"}}}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='register',application='Backend',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:7:in 'Api::V1::AuthController#register'
+  [1m[36mUser Exists? (4.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."login" = 'asdsadfsadfsdaf' LIMIT 1 /*action='register',application='Backend',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:7:in 'Api::V1::AuthController#register'
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("login", "full_name", "phone", "email", "password_digest", "role", "created_at", "updated_at") VALUES ('asdsadfsadfsdaf', 'ываывавыа', 'выавыавыа', 'asdsadsadsad@m.ru', '$2a$12$KamJ8lVhegT34JlcNXIn6eQojGMVhBUm5mcS58tt.F/kzIqIgaFfe', 0, '2026-04-15 14:30:24.476158', '2026-04-15 14:30:24.476158') RETURNING "id" /*action='register',application='Backend',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:7:in 'Api::V1::AuthController#register'
+  [1m[36mTRANSACTION (6.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='register',application='Backend',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:7:in 'Api::V1::AuthController#register'
+Completed 201 Created in 475ms (Views: 0.3ms | ActiveRecord: 14.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/applications" for 127.0.0.1 at 2026-04-15 19:30:24 +0500
+Started GET "/api/v1/applications" for 127.0.0.1 at 2026-04-15 19:30:24 +0500
+Processing by Api::V1::ApplicationsController#index as HTML
+Processing by Api::V1::ApplicationsController#index as HTML
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:22:in 'Api::V1::BaseController#current_user'
+  [1m[36mUser Load (1.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:22:in 'Api::V1::BaseController#current_user'
+  [1m[36mApplication Load (0.2ms)[0m  [1m[34mSELECT "applications".* FROM "applications" WHERE "applications"."user_id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  [1m[36mApplication Load (0.1ms)[0m  [1m[34mSELECT "applications".* FROM "applications" WHERE "applications"."user_id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+Completed 200 OK in 109ms (Views: 0.1ms | ActiveRecord: 0.9ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 108ms (Views: 0.1ms | ActiveRecord: 1.3ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/courses" for 127.0.0.1 at 2026-04-15 19:30:27 +0500
+Started GET "/api/v1/courses" for 127.0.0.1 at 2026-04-15 19:30:27 +0500
+Processing by Api::V1::CoursesController#index as HTML
+Processing by Api::V1::CoursesController#index as HTML
+  [1m[36mCourse Load (0.2ms)[0m  [1m[34mSELECT "courses".* FROM "courses" /*action='index',application='Backend',controller='courses'*/[0m
+  [1m[36mCourse Load (0.1ms)[0m  [1m[34mSELECT "courses".* FROM "courses" /*action='index',application='Backend',controller='courses'*/[0m
+  ↳ app/controllers/api/v1/courses_controller.rb:6:in 'Enumerable#map'
+  ↳ app/controllers/api/v1/courses_controller.rb:6:in 'Enumerable#map'
+Completed 200 OK in 14ms (Views: 0.1ms | ActiveRecord: 0.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 14ms (Views: 0.1ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/applications" for 127.0.0.1 at 2026-04-15 19:30:33 +0500
+Processing by Api::V1::ApplicationsController#create as HTML
+  Parameters: {"application" => {"course_id" => "2", "start_date" => "2026-04-18", "payment_method" => "bank_transfer"}}
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='create',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:22:in 'Api::V1::BaseController#current_user'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:14:in 'Api::V1::ApplicationsController#create'
+  [1m[36mCourse Load (4.8ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."id" = 2 LIMIT 1 /*action='create',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:14:in 'Api::V1::ApplicationsController#create'
+  [1m[36mApplication Create (0.3ms)[0m  [1m[32mINSERT INTO "applications" ("user_id", "course_id", "start_date", "payment_method", "status", "created_at", "updated_at") VALUES (1, 2, '2026-04-18', 1, 0, '2026-04-15 14:30:33.550386', '2026-04-15 14:30:33.550386') RETURNING "id" /*action='create',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:14:in 'Api::V1::ApplicationsController#create'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:14:in 'Api::V1::ApplicationsController#create'
+  [1m[36mReview Load (0.1ms)[0m  [1m[34mSELECT "reviews".* FROM "reviews" WHERE "reviews"."application_id" = 1 /*action='create',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:34:in 'Enumerable#map'
+Completed 201 Created in 78ms (Views: 0.1ms | ActiveRecord: 7.9ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/applications" for 127.0.0.1 at 2026-04-15 19:30:35 +0500
+Started GET "/api/v1/applications" for 127.0.0.1 at 2026-04-15 19:30:35 +0500
+Processing by Api::V1::ApplicationsController#index as HTML
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:22:in 'Api::V1::BaseController#current_user'
+  [1m[36mApplication Load (0.1ms)[0m  [1m[34mSELECT "applications".* FROM "applications" WHERE "applications"."user_id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+Processing by Api::V1::ApplicationsController#index as HTML
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:22:in 'Api::V1::BaseController#current_user'
+  [1m[36mApplication Load (0.1ms)[0m  [1m[34mSELECT "applications".* FROM "applications" WHERE "applications"."user_id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+  [1m[36mCourse Load (0.2ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."id" = 2 /*action='index',application='Backend',controller='applications'*/[0m
+  [1m[36mCourse Load (0.3ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."id" = 2 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+  [1m[36mReview Load (0.1ms)[0m  [1m[34mSELECT "reviews".* FROM "reviews" WHERE "reviews"."application_id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  [1m[36mReview Load (0.1ms)[0m  [1m[34mSELECT "reviews".* FROM "reviews" WHERE "reviews"."application_id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+Completed 200 OK in 38ms (Views: 0.1ms | ActiveRecord: 0.6ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 33ms (Views: 0.1ms | ActiveRecord: 0.6ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/courses" for 127.0.0.1 at 2026-04-15 19:30:40 +0500
+Started GET "/api/v1/courses" for 127.0.0.1 at 2026-04-15 19:30:40 +0500
+Processing by Api::V1::CoursesController#index as HTML
+  [1m[36mCourse Load (0.7ms)[0m  [1m[34mSELECT "courses".* FROM "courses" /*action='index',application='Backend',controller='courses'*/[0m
+  ↳ app/controllers/api/v1/courses_controller.rb:6:in 'Enumerable#map'
+Completed 200 OK in 3ms (Views: 0.1ms | ActiveRecord: 0.7ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::CoursesController#index as HTML
+  [1m[36mCourse Load (0.2ms)[0m  [1m[34mSELECT "courses".* FROM "courses" /*action='index',application='Backend',controller='courses'*/[0m
+  ↳ app/controllers/api/v1/courses_controller.rb:6:in 'Enumerable#map'
+Completed 200 OK in 3ms (Views: 0.3ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/applications" for 127.0.0.1 at 2026-04-15 19:30:40 +0500
+Started GET "/api/v1/applications" for 127.0.0.1 at 2026-04-15 19:30:40 +0500
+Processing by Api::V1::ApplicationsController#index as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:22:in 'Api::V1::BaseController#current_user'
+  [1m[36mApplication Load (0.1ms)[0m  [1m[34mSELECT "applications".* FROM "applications" WHERE "applications"."user_id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+  [1m[36mCourse Load (0.1ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."id" = 2 /*action='index',application='Backend',controller='applications'*/[0m
+Processing by Api::V1::ApplicationsController#index as HTML
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='index',application='Backend',controller='applications'*/[0m
+  [1m[36mReview Load (0.1ms)[0m  [1m[34mSELECT "reviews".* FROM "reviews" WHERE "reviews"."application_id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:22:in 'Api::V1::BaseController#current_user'
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+  [1m[36mApplication Load (0.1ms)[0m  [1m[34mSELECT "applications".* FROM "applications" WHERE "applications"."user_id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+Completed 200 OK in 15ms (Views: 0.1ms | ActiveRecord: 0.4ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+  [1m[36mCourse Load (0.2ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."id" = 2 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+  [1m[36mReview Load (0.1ms)[0m  [1m[34mSELECT "reviews".* FROM "reviews" WHERE "reviews"."application_id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/applications_controller.rb:8:in 'Enumerable#map'
+Completed 200 OK in 17ms (Views: 0.1ms | ActiveRecord: 0.5ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/up" for ::1 at 2026-04-15 19:30:46 +0500
+Processing by Rails::HealthController#show as */*
+  Rendering html template
+  Rendered html template (Duration: 0.0ms | GC: 0.0ms)
+Completed 200 OK in 66ms (Views: 32.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/login" for 127.0.0.1 at 2026-04-15 19:33:24 +0500
+Processing by Api::V1::AuthController#login as HTML
+  Parameters: {"login" => "Admin26", "password" => "[FILTERED]", "auth" => {"login" => "Admin26", "password" => "[FILTERED]"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."login" = 'Admin26' LIMIT 1 /*action='login',application='Backend',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:16:in 'Api::V1::AuthController#login'
+Completed 401 Unauthorized in 3ms (Views: 0.1ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/login" for 127.0.0.1 at 2026-04-15 19:33:33 +0500
+Processing by Api::V1::AuthController#login as HTML
+  Parameters: {"login" => "Admin26", "password" => "[FILTERED]", "auth" => {"login" => "Admin26", "password" => "[FILTERED]"}}
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."login" = 'Admin26' LIMIT 1 /*action='login',application='Backend',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:16:in 'Api::V1::AuthController#login'
+Completed 401 Unauthorized in 2ms (Views: 0.1ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/admin/login" for 127.0.0.1 at 2026-04-15 19:33:50 +0500
+Processing by Api::V1::Admin::AuthController#login as HTML
+  Parameters: {"login" => "Admin26", "password" => "[FILTERED]", "auth" => {"login" => "Admin26", "password" => "[FILTERED]"}}
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/admin/login" for 127.0.0.1 at 2026-04-15 19:33:57 +0500
+Processing by Api::V1::Admin::AuthController#login as HTML
+  Parameters: {"login" => "Admin26", "password" => "[FILTERED]", "auth" => {"login" => "Admin26", "password" => "[FILTERED]"}}
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/admin/applications" for 127.0.0.1 at 2026-04-15 19:33:57 +0500
+Started GET "/api/v1/admin/applications" for 127.0.0.1 at 2026-04-15 19:33:57 +0500
+Processing by Api::V1::Admin::ApplicationsController#index as HTML
+Processing by Api::V1::Admin::ApplicationsController#index as HTML
+  [1m[36mApplication Load (0.1ms)[0m  [1m[34mSELECT "applications".* FROM "applications" /*action='index',application='Backend',controller='applications'*/[0m
+  [1m[36mApplication Load (0.1ms)[0m  [1m[34mSELECT "applications".* FROM "applications" /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:9:in 'Enumerable#map'
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:9:in 'Enumerable#map'
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:9:in 'Enumerable#map'
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:9:in 'Enumerable#map'
+  [1m[36mCourse Load (0.1ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."id" = 2 /*action='index',application='Backend',controller='applications'*/[0m
+  [1m[36mCourse Load (0.1ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."id" = 2 /*action='index',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:9:in 'Enumerable#map'
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:9:in 'Enumerable#map'
+Completed 200 OK in 16ms (Views: 0.2ms | ActiveRecord: 0.3ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 16ms (Views: 0.1ms | ActiveRecord: 0.2ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started PATCH "/api/v1/admin/applications/1" for 127.0.0.1 at 2026-04-15 19:34:02 +0500
+Processing by Api::V1::Admin::ApplicationsController#update as HTML
+  Parameters: {"status" => "in_progress", "id" => "1", "application" => {"status" => "in_progress"}}
+  [1m[36mApplication Load (1.4ms)[0m  [1m[34mSELECT "applications".* FROM "applications" WHERE "applications"."id" = 1 LIMIT 1 /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:13:in 'Api::V1::Admin::ApplicationsController#update'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:14:in 'Api::V1::Admin::ApplicationsController#update'
+  [1m[36mApplication Update (4.9ms)[0m  [1m[33mUPDATE "applications" SET "status" = 1, "updated_at" = '2026-04-15 14:34:02.163333' WHERE "applications"."id" = 1 /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:14:in 'Api::V1::Admin::ApplicationsController#update'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:14:in 'Api::V1::Admin::ApplicationsController#update'
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:26:in 'Api::V1::Admin::ApplicationsController#application_json'
+  [1m[36mCourse Load (0.1ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."id" = 2 LIMIT 1 /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:27:in 'Api::V1::Admin::ApplicationsController#application_json'
+Completed 200 OK in 23ms (Views: 0.2ms | ActiveRecord: 6.9ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started PATCH "/api/v1/admin/applications/1" for 127.0.0.1 at 2026-04-15 19:34:03 +0500
+Processing by Api::V1::Admin::ApplicationsController#update as HTML
+  Parameters: {"status" => "completed", "id" => "1", "application" => {"status" => "completed"}}
+  [1m[36mApplication Load (0.1ms)[0m  [1m[34mSELECT "applications".* FROM "applications" WHERE "applications"."id" = 1 LIMIT 1 /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:13:in 'Api::V1::Admin::ApplicationsController#update'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:14:in 'Api::V1::Admin::ApplicationsController#update'
+  [1m[36mApplication Update (5.6ms)[0m  [1m[33mUPDATE "applications" SET "status" = 2, "updated_at" = '2026-04-15 14:34:03.330190' WHERE "applications"."id" = 1 /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:14:in 'Api::V1::Admin::ApplicationsController#update'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:14:in 'Api::V1::Admin::ApplicationsController#update'
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 1 LIMIT 1 /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:26:in 'Api::V1::Admin::ApplicationsController#application_json'
+  [1m[36mCourse Load (0.1ms)[0m  [1m[34mSELECT "courses".* FROM "courses" WHERE "courses"."id" = 2 LIMIT 1 /*action='update',application='Backend',controller='applications'*/[0m
+  ↳ app/controllers/api/v1/admin/applications_controller.rb:27:in 'Api::V1::Admin::ApplicationsController#application_json'
+Completed 200 OK in 30ms (Views: 0.1ms | ActiveRecord: 6.8ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
