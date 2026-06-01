@@ -23,8 +23,8 @@ export default function AdminLoginPage() {
   return (
     <div className="container-sm">
       <div className="card">
-        <h1 style={{ marginBottom: 8 }}>Панель администратора</h1>
-        <p style={{ color: "#666", marginBottom: 24, fontSize: 14 }}>Вход только для администраторов</p>
+        <h1 style={{ marginBottom: 8 }}>Водить.РФ — администратор</h1>
+        <p style={{ color: "#666", marginBottom: 24, fontSize: 14 }}>Проверка и согласование заявок на обучение</p>
         {error && <div className="alert alert-error">{error}</div>}
         <form onSubmit={handleSubmit}>
           <div className="form-group">

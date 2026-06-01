@@ -12,7 +12,7 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <Link to="/" className="navbar-brand">Учусь.РФ</Link>
+      <Link to="/" className="navbar-brand">Водить.РФ</Link>
       <div className="navbar-nav">
         {user ? (
           <>

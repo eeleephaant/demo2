@@ -4,10 +4,10 @@ import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import { useAuth } from "../contexts/AuthContext";
 
-const COURSE_TYPE_LABELS: Record<string, string> = {
-  qualification: "Повышение квалификации",
-  retraining: "Переподготовка",
-  labor_safety: "Охрана труда",
+const VEHICLE_TYPE_LABELS: Record<string, string> = {
+  motorboat: "Катер",
+  cruise_liner: "Круизный лайнер",
+  yacht: "Яхта",
 };
 
 const PAYMENT_OPTIONS = [
@@ -34,8 +34,8 @@ export default function ApplyPage() {
 
   const validate = () => {
     const e: Record<string, string> = {};
-    if (!form.course_id) e.course_id = "Выберите курс";
-    if (!form.start_date) e.start_date = "Укажите дату начала";
+    if (!form.course_id) e.course_id = "Выберите программу обучения";
+    if (!form.start_date) e.start_date = "Укажите дату начала обучения";
     return e;
   };
 
@@ -59,7 +59,7 @@ export default function ApplyPage() {
       <div className="container-sm">
         <div className="card" style={{ textAlign: "center" }}>
           <h2 style={{ color: "var(--success)", marginBottom: 8 }}>Заявка подана!</h2>
-          <p>Ваша заявка отправлена на рассмотрение администратору. Перенаправление в личный кабинет...</p>
+          <p>Заявка сохранена и отправлена на согласование администратору. Перенаправление в личный кабинет...</p>
         </div>
       </div>
     );
@@ -74,19 +74,19 @@ export default function ApplyPage() {
   return (
     <div className="container-sm">
       <div className="card">
-        <h1 style={{ marginBottom: 24 }}>Оформление заявки</h1>
+        <h1 style={{ marginBottom: 24 }}>Заявка на обучение</h1>
         {serverError && <div className="alert alert-error">{serverError}</div>}
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Курс</label>
+            <label>Вид транспорта и программа</label>
             <select
               className="form-control"
               value={form.course_id}
               onChange={(e) => setForm((f) => ({ ...f, course_id: e.target.value }))}
             >
-              <option value="">— Выберите курс —</option>
+              <option value="">— Выберите программу —</option>
               {Object.entries(grouped).map(([type, list]) => (
-                <optgroup key={type} label={COURSE_TYPE_LABELS[type]}>
+                <optgroup key={type} label={VEHICLE_TYPE_LABELS[type]}>
                   {list.map((c) => (
                     <option key={c.id} value={c.id}>{c.title}</option>
                   ))}

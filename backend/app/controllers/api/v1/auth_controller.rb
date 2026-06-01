@@ -25,12 +25,12 @@ module Api
       private
 
       def user_params
-        params.require(:user).permit(:login, :password, :full_name, :phone, :email)
+        params.require(:user).permit(:login, :password, :full_name, :birth_date, :phone, :email)
       end
 
       def user_json(user)
         { id: user.id, login: user.login, full_name: user.full_name,
-          email: user.email, phone: user.phone, role: user.role }
+          birth_date: user.birth_date, email: user.email, phone: user.phone, role: user.role }
       end
     end
   end

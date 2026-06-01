@@ -5,6 +5,7 @@ interface User {
   id: number;
   login: string;
   full_name: string;
+  birth_date?: string;
   email: string;
   phone: string;
   role: string;

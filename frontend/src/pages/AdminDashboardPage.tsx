@@ -107,7 +107,7 @@ export default function AdminDashboardPage() {
               <tr>
                 <th>#</th>
                 <th>Пользователь</th>
-                <th>Курс</th>
+                <th>Программа</th>
                 <th>Дата начала</th>
                 <th>Оплата</th>
                 <th>Статус</th>

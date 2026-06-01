@@ -50,7 +50,7 @@ export default function LoginPage() {
           </button>
         </form>
         <p style={{ marginTop: 16, textAlign: "center", fontSize: 14 }}>
-          Ещё не зарегистрированы?{" "}
+          Еще не зарегистрированы?{" "}
           <Link to="/register" style={{ color: "var(--primary)" }}>Регистрация</Link>
         </p>
       </div>

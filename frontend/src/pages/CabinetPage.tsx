@@ -21,6 +21,12 @@ const PAYMENT_LABELS: Record<string, string> = {
   cash: "Наличные",
 };
 
+const VEHICLE_TYPE_LABELS: Record<string, string> = {
+  motorboat: "Катер",
+  cruise_liner: "Круизный лайнер",
+  yacht: "Яхта",
+};
+
 interface Review { id: number; content: string; }
 interface ApplicationItem {
   id: number;
@@ -79,6 +85,9 @@ export default function CabinetPage() {
               <div>
                 <h3>{app.course.title}</h3>
                 <p style={{ fontSize: 12, color: "#666", marginTop: 4 }}>
+                  {VEHICLE_TYPE_LABELS[app.course.course_type] && (
+                    <>Вид транспорта: {VEHICLE_TYPE_LABELS[app.course.course_type]} &nbsp;|&nbsp; </>
+                  )}
                   Дата начала: {app.start_date} &nbsp;|&nbsp; Оплата: {PAYMENT_LABELS[app.payment_method]}
                 </p>
               </div>
@@ -99,7 +108,7 @@ export default function CabinetPage() {
             <div style={{ marginTop: 16 }}>
               <textarea
                 className="form-control"
-                placeholder="Оставить отзыв об услуге..."
+                placeholder="Оставить отзыв о полученных услугах..."
                 value={reviewTexts[app.id] || ""}
                 onChange={(e) => setReviewTexts((t) => ({ ...t, [app.id]: e.target.value }))}
               />

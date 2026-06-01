@@ -7,7 +7,14 @@ import { useAuth } from "../contexts/AuthContext";
 export default function RegisterPage() {
   const navigate = useNavigate();
   const { login } = useAuth();
-  const [form, setForm] = useState({ login: "", password: "", full_name: "", phone: "", email: "" });
+  const [form, setForm] = useState({
+    login: "",
+    password: "",
+    full_name: "",
+    birth_date: "",
+    phone: "",
+    email: "",
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState("");
 
@@ -18,7 +25,8 @@ export default function RegisterPage() {
     if (form.password.length < 8)
       e.password = "Пароль: минимум 8 символов";
     if (!form.full_name.trim()) e.full_name = "Введите ФИО";
-    if (!form.phone.trim()) e.phone = "Введите телефон";
+    if (!form.birth_date) e.birth_date = "Укажите дату рождения";
+    if (!form.phone.trim()) e.phone = "Введите контактный телефон";
     if (!/\S+@\S+\.\S+/.test(form.email)) e.email = "Введите корректный e-mail";
     return e;
   };
@@ -49,7 +57,7 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label>Логин</label>
-            <input className="form-control" value={form.login} onChange={set("login")} placeholder="Минимум 6 символов" />
+            <input className="form-control" value={form.login} onChange={set("login")} placeholder="Минимум 6 символов (латиница и цифры)" />
             {errors.login && <p className="error-text">{errors.login}</p>}
           </div>
           <div className="form-group">
@@ -63,7 +71,12 @@ export default function RegisterPage() {
             {errors.full_name && <p className="error-text">{errors.full_name}</p>}
           </div>
           <div className="form-group">
-            <label>Телефон</label>
+            <label>Дата рождения</label>
+            <input className="form-control" type="date" value={form.birth_date} onChange={set("birth_date")} />
+            {errors.birth_date && <p className="error-text">{errors.birth_date}</p>}
+          </div>
+          <div className="form-group">
+            <label>Контактный телефон</label>
             <input className="form-control" value={form.phone} onChange={set("phone")} placeholder="+7 (999) 000-00-00" />
             {errors.phone && <p className="error-text">{errors.phone}</p>}
           </div>
@@ -77,8 +90,8 @@ export default function RegisterPage() {
           </button>
         </form>
         <p style={{ marginTop: 16, textAlign: "center", fontSize: 14 }}>
-          Уже есть аккаунт?{" "}
-          <Link to="/login" style={{ color: "var(--primary)" }}>Войти</Link>
+          Уже зарегистрированы?{" "}
+          <Link to="/login" style={{ color: "var(--primary)" }}>Вход</Link>
         </p>
       </div>
     </div>

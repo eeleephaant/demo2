@@ -1,5 +1,5 @@
 class Course < ApplicationRecord
-  enum :course_type, { qualification: 0, retraining: 1, labor_safety: 2 }
+  enum :course_type, { motorboat: 0, cruise_liner: 1, yacht: 2 }
 
   has_many :applications, dependent: :destroy
 

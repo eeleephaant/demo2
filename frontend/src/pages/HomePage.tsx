@@ -7,13 +7,14 @@ export default function HomePage() {
   return (
     <div>
       <div style={{ background: "var(--accent)", color: "#fff", padding: "60px 32px", textAlign: "center" }}>
-        <h1 style={{ color: "#fff", marginBottom: 16 }}>Учусь.РФ</h1>
+        <h1 style={{ color: "#fff", marginBottom: 16 }}>Водить.РФ</h1>
         <p style={{ fontSize: 18, opacity: 0.9, marginBottom: 32 }}>
-          Онлайн-платформа для записи на курсы повышения квалификации,<br />переподготовки и охраны труда
+          Портал записи на курсы обучения вождению речного транспорта:<br />
+          катеры, круизные лайнеры, яхты
         </p>
         {user ? (
           <Link to="/apply" className="btn btn-primary" style={{ background: "#fff", color: "var(--accent)", fontSize: 18 }}>
-            Подать заявку
+            Подать заявку на обучение
           </Link>
         ) : (
           <div style={{ display: "flex", gap: 16, justifyContent: "center" }}>
@@ -28,12 +29,12 @@ export default function HomePage() {
       </div>
 
       <div className="container">
-        <h2 style={{ textAlign: "center", marginBottom: 32 }}>Наши курсы</h2>
+        <h2 style={{ textAlign: "center", marginBottom: 32 }}>Виды транспорта</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
           {[
-            { title: "Повышение квалификации", desc: "Актуализация знаний и навыков по вашей специальности" },
-            { title: "Переподготовка", desc: "Освоение новой профессии и расширение компетенций" },
-            { title: "Охрана труда", desc: "Обязательное обучение по нормам безопасности труда" },
+            { title: "Катер", desc: "Обучение управлению моторным катером на реках и водохранилищах" },
+            { title: "Круизный лайнер", desc: "Подготовка к работе на пассажирских круизных судах" },
+            { title: "Яхта", desc: "Курсы вождения парусных и моторных яхт для частных владельцев" },
           ].map((c) => (
             <div className="card" key={c.title} style={{ textAlign: "center" }}>
               <h3 style={{ marginBottom: 8 }}>{c.title}</h3>

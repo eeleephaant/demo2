@@ -3,6 +3,7 @@ class CreateUsers < ActiveRecord::Migration[8.1]
     create_table :users do |t|
       t.string :login
       t.string :full_name
+      t.date :birth_date
       t.string :phone
       t.string :email
       t.string :password_digest
